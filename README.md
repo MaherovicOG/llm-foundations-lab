@@ -1,44 +1,14 @@
-# LLM Foundations Lab — Stage 0
-
-A hands-on exploration of how Large Language Models (LLMs) respond to prompts and generation settings.
-
-This repository contains experiment notes, observations, and prompt examples from testing LLM concepts with a local model.
-
-## Goal
-
-Understand the basic behavior of an LLM by changing one setting at a time, observing the results, and recording what changed.
-
-This is a learning and documentation repository. It does not contain a production application or a trained model.
-
-## Topics explored
-
-- Next-token prediction
-- Temperature
-- Top-p and top-k
-- Maximum output tokens
-- System, user, and assistant messages
-- Context windows
-- Stop sequences
-- Repetition penalties
-- Frequency and presence penalties, when supported by the selected runtime
-
-## Experiment method
-
-For each experiment:
-
-1. Keep the model and prompt the same.
-2. Change one parameter at a time.
-3. Record the parameter value and output.
-4. Note what changed in your own words.
-5. Record unsupported settings instead of assuming they work.
-
-Results can vary between models and runtimes. The model and runtime used for each experiment are recorded in the notes.
-
-## Repository structure
-
-```text
-.
-├── README.md
-└── notes/
-    ├── parameter-notes.md
-    └── experiment-log.md
+Stage 1 — Your first code (small scripts, about a week)
+Now automate what you just did by hand. No frameworks yet — raw API calls only, so
+nothing hides what's happening.
+1. hello-llm — call the model API directly. Re-run the temperature/top-p/max-tokens
+experiments from Stage 0 in code this time, and print the raw response including
+token usage.
+2. token-playground — count tokens for different inputs (the provider's tokenizer or a
+library), see what happens when you exceed the context window, compare cost
+between two model sizes for the same prompt.
+3. structured-output — force the model to return JSON matching a schema (e.g.
+extract name/date/amount from a messy invoice-like text), validate it with Zod or Ajv,
+handle the case where it doesn't validate.
+4. mini-embeddings — embed 5–10 sentences, compute cosine similarity yourself (plain
+arrays, no vector DB), find the most similar pair.
